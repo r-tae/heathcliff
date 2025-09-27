@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>wails-on-elm</title>
+  <link rel="stylesheet" href="main.css" />
+</head>
+
+<body>
+  <div id="elm"></div>
+
+  <script src="elm.js"></script>
+  <script>
+    (function () {
+
+      const now = new Date();
+      const app = Elm.Main.init({
+        node: document.getElementById("elm"),
+        flags: {
+          startingMonthAsPosix: Date.now()
+        }
+      });
+
+      app.ports.sendLoadComicsRequest.subscribe(function (data) {
+        window.go.main.App.LoadComics(data)
+        .then(result => app.ports.loadComicsReceiver.send(result));
+      });
+
+      console.log(app.ports)
+      // sendLoadComicsRequest
+      app.ports.sendSaveRequest.subscribe(function (data) {
+        console.log('saving:')
+        console.log(data)
+        window.go.main.App.Save(data)
+        .then(result => app.ports.saveReceiver.send(result));
+      });
+      runtime.EventsOn("initialData", (msg) => {
+        console.log(msg)
+        app.ports.initialDataReceiver.send(msg)
+      })
+
+      // runtime.EventsOn("loadComics", (msg) => {
+      //   app.ports.loadComicsReceiver.send(msg)
+      // })
+    })();
+  </script>
+</body>
+
+</html>

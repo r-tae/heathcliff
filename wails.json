@@ -1,0 +1,13 @@
+{
+  "name": "cliffbase",
+  "outputfilename": "cliffbase",
+  "frontend:install": "",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev:watch",
+  "wailsjsdir": "./frontend",
+  "assetdir": "./frontend",
+  "author": {
+    "name": "River Tae Smith",
+    "email": "22485304+r-tae@users.noreply.github.com"
+  }
+}

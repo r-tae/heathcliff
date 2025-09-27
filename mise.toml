@@ -1,0 +1,24 @@
+[tools]
+elm = "0.19.1"
+go = "latest"
+
+[tasks.dev]
+run = "wails dev"
+
+# [tasks.clean]
+# run = [
+#     "rm dist/main.js",
+#     "rm -rf elm-stuff",
+#     "rm -rf node_modules",
+#     "rm -rf src-tauri/target",
+# ]
+# 
+# [tasks.dev]
+# depends = ["dev-elm", "dev-tauri"]
+# 
+# [tasks.dev-elm]
+# run = "npx elm-watch@beta hot"
+# 
+# [tasks.dev-tauri]
+# run = "cargo run tauri"
+# dir = "{{ config_root }}/src-tauri"
